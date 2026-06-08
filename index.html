@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History &amp; Methods of Psychology — Learning Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14213D; --navy2:#1d2e54; --gold:#C9A227; --dgold:#9C7B1A; --gold-soft:#e7cf86;
+  --cream:#FBF7EC; --ink:#1E1E1E; --paper:#ffffff; --line:#D9CFA8;
+  --green:#2E6B45; --lgreen:#e4f0e8; --red:#A8322F; --lred:#f8e7e6; --grey:#8a93a8;
+  --hf:'Cormorant Garamond',Georgia,serif; --bf:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--bf);color:var(--ink);background:radial-gradient(1200px 800px at 50% -10%, #20305a 0%, #14213D 45%, #0d1730 100%);min-height:100vh;line-height:1.55}
+a{color:var(--dgold)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+header.topbar{position:sticky;top:0;z-index:50;background:rgba(15,23,46,.86);backdrop-filter:blur(8px);border-bottom:2px solid var(--gold)}
+.topbar .row{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{font-family:var(--hf);font-weight:700;color:#fff;font-size:1.35rem;letter-spacing:.5px;flex:1;line-height:1.1}
+.brand small{display:block;font-family:var(--bf);font-weight:400;color:var(--gold-soft);font-size:.62rem;letter-spacing:3px;text-transform:uppercase}
+.xp{display:flex;align-items:center;gap:7px;background:rgba(201,162,39,.15);border:1px solid var(--gold);color:var(--gold-soft);padding:6px 12px;border-radius:999px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.xp .star{color:var(--gold)}
+.pbar{height:8px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:0 0 12px}
+.pbar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--dgold),var(--gold),var(--gold-soft));border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.btn{font-family:var(--bf);font-weight:700;cursor:pointer;border:none;border-radius:10px;padding:11px 18px;font-size:.92rem;transition:transform .12s,box-shadow .2s,background .2s}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(180deg,var(--gold),var(--dgold));color:#241b02;box-shadow:0 4px 14px rgba(201,162,39,.35)}
+.btn-gold:hover{box-shadow:0 6px 20px rgba(201,162,39,.5)}
+.btn-ghost{background:transparent;color:var(--gold-soft);border:1px solid rgba(201,162,39,.5)}
+.btn-ghost:hover{background:rgba(201,162,39,.12)}
+.btn-sm{padding:7px 12px;font-size:.8rem;border-radius:8px}
+.view{display:none;animation:fade .4s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;color:#fff;padding:40px 10px 22px}
+.hero h1{font-family:var(--hf);font-weight:700;font-size:2.7rem;line-height:1.05;margin-bottom:8px}
+.hero h1 .acc{color:var(--gold)}
+.hero p{color:#cfd6e6;max-width:640px;margin:0 auto;font-size:1.02rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto 6px;max-width:780px}
+.badge{font-size:.72rem;font-weight:700;letter-spacing:.5px;padding:6px 12px;border-radius:999px;border:1px dashed rgba(201,162,39,.45);color:var(--grey)}
+.badge.on{border-style:solid;border-color:var(--gold);color:#241b02;background:linear-gradient(180deg,var(--gold),var(--dgold));box-shadow:0 3px 10px rgba(201,162,39,.4)}
+.path{position:relative;margin:26px auto 60px;max-width:760px;padding-left:10px}
+.path::before{content:"";position:absolute;left:42px;top:18px;bottom:18px;width:4px;background:linear-gradient(var(--gold),rgba(201,162,39,.15));border-radius:4px}
+.node{position:relative;display:flex;gap:18px;align-items:stretch;margin:0 0 18px;z-index:2}
+.dot{flex:0 0 64px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--hf);font-weight:700;font-size:1.6rem;border:4px solid var(--navy);background:#2a3a5c;color:#9fb0d6;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.node.avail .dot{background:linear-gradient(180deg,var(--gold),var(--dgold));color:#241b02;animation:pulse 2s infinite}
+.node.done .dot{background:linear-gradient(180deg,#3a8c5b,var(--green));color:#fff;border-color:#0f1e16}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.55)}50%{box-shadow:0 0 0 12px rgba(201,162,39,0)}}
+.card{flex:1;background:var(--cream);border-radius:14px;padding:16px 18px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.node.locked .card{opacity:.55;cursor:not-allowed;filter:grayscale(.4)}
+.node.locked .card:hover{transform:none}
+.card .ttl{font-family:var(--hf);font-weight:700;color:var(--navy);font-size:1.35rem;line-height:1.1}
+.card .sub{font-size:.78rem;color:var(--dgold);font-weight:500;text-transform:uppercase;letter-spacing:1px}
+.card .meta{display:flex;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.todo{background:#eee5c8;color:var(--dgold)}
+.tag.start{background:var(--navy);color:var(--gold-soft)}
+.tag.ok{background:var(--lgreen);color:var(--green)}
+.tag.lock{background:#e6e6ea;color:#888}
+.card .blurb{font-size:.9rem;color:#3c4250}
+.theme-head{color:#fff;padding:26px 0 8px}
+.theme-head .eyebrow{color:var(--gold);font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:.72rem}
+.theme-head h2{font-family:var(--hf);font-weight:700;font-size:2.3rem;line-height:1.05;margin:4px 0}
+.theme-head .src{color:#aeb8cf;font-size:.85rem}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.step{flex:1;min-width:84px;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.3px;padding:9px 5px;border-radius:9px;background:rgba(255,255,255,.07);color:#aeb8cf;cursor:pointer;border:1px solid transparent;transition:.2s}
+.step.active{background:linear-gradient(180deg,var(--gold),var(--dgold));color:#241b02;border-color:var(--gold)}
+.step.cleared{color:var(--gold-soft);border-color:rgba(201,162,39,.4)}
+.panel{background:var(--cream);border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.3);padding:26px;margin-bottom:18px;min-height:300px}
+.panel h3{font-family:var(--hf);color:var(--navy);font-size:1.7rem;margin-bottom:4px;font-weight:700}
+.panel .lead{color:var(--dgold);font-weight:500;margin-bottom:16px;font-size:.95rem}
+.thesis{background:var(--navy);color:#fff;border-left:6px solid var(--gold);border-radius:10px;padding:16px 18px;font-size:1.05rem;margin-bottom:18px}
+.thesis b{color:var(--gold-soft)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.flow .f{flex:1;min-width:130px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.flow .f b{display:block;color:var(--navy);font-size:.95rem}
+.flow .f span{font-size:.82rem;color:#555}
+.lesson{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:16px 19px;margin-bottom:14px}
+.lesson h4{font-family:var(--hf);color:var(--navy);font-size:1.32rem;margin-bottom:7px;font-weight:700;line-height:1.15}
+.lesson p{color:#33384a;font-size:.985rem;margin-bottom:9px;line-height:1.62}
+.lesson p:last-child{margin-bottom:0}
+.lesson b{color:var(--navy)}
+.lesson .key{background:#f3eed8;border-left:3px solid var(--gold);padding:8px 12px;border-radius:7px;font-size:.93rem;color:#41391d;margin-top:4px}
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:10px}
+ul.clean li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 40px;position:relative;font-size:.96rem;color:#33384a;line-height:1.55}
+ul.clean li::before{content:"➜";position:absolute;left:14px;top:11px;color:var(--gold);font-weight:700}
+.intu li::before{content:"💡"}
+.rel li::before{content:"🎓"}
+ul.clean li b{color:var(--navy)}
+.navbtns{display:flex;justify-content:space-between;gap:12px;margin:4px 0 50px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.q .qn{font-weight:700;color:var(--navy);margin-bottom:10px;font-size:1.02rem}
+.opt{display:block;width:100%;text-align:left;background:var(--cream);border:1.5px solid var(--line);border-radius:9px;padding:11px 14px;margin-bottom:8px;cursor:pointer;font-family:var(--bf);font-size:.93rem;transition:.15s;color:var(--ink)}
+.opt:hover{border-color:var(--gold);background:#fff}
+.opt.correct{background:var(--lgreen);border-color:var(--green);color:#143a25;font-weight:600}
+.opt.wrong{background:var(--lred);border-color:var(--red);color:#5a1916}
+.opt:disabled{cursor:default}
+.opt .let{font-weight:700;color:var(--dgold);margin-right:6px}
+.rat{margin-top:6px;font-size:.88rem;padding:10px 12px;border-radius:8px;background:#f3eed8;color:#41391d;border-left:4px solid var(--gold);display:none}
+.rat.show{display:block;animation:fade .3s}
+.quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px}
+.score{font-family:var(--hf);font-size:1.5rem;font-weight:700;color:var(--gold-soft)}
+.modal{position:fixed;inset:0;background:rgba(8,12,26,.7);display:none;place-items:center;z-index:100;padding:20px}
+.modal.show{display:grid;animation:fade .3s}
+.modal .box{background:var(--cream);border-radius:18px;border:2px solid var(--gold);max-width:440px;width:100%;padding:30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal .trophy{font-size:3.4rem}
+.modal h3{font-family:var(--hf);color:var(--navy);font-size:2rem;margin:6px 0}
+.modal .bdg{display:inline-block;margin:8px 0;font-weight:700;padding:7px 16px;border-radius:999px;background:linear-gradient(180deg,var(--gold),var(--dgold));color:#241b02}
+.modal p{color:#444;margin:8px 0 18px}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:99;display:none}
+footer.foot{color:#8190ad;text-align:center;font-size:.78rem;padding:24px 0 40px}
+@media(max-width:560px){.hero h1{font-size:2rem}.dot{flex-basis:50px;width:50px;height:50px;font-size:1.2rem}.path::before{left:33px}.panel{padding:18px}.theme-head h2{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<header class="topbar"><div class="wrap"><div class="row">
+  <div class="brand">History &amp; Methods <small>Learning Journey</small></div>
+  <div class="xp"><span class="star">★</span> <span id="xp">0</span> XP</div>
+  <button class="btn btn-ghost btn-sm" id="resetBtn" title="Reset all progress">Reset</button>
+</div><div class="pbar"><i id="pbar"></i></div></div></header>
+
+<section class="view active" id="mapView"><div class="wrap">
+  <div class="hero">
+    <h1>The <span class="acc">History &amp; Methods</span><br>Learning Journey</h1>
+    <p>Six themes, one path. Each theme is a guided lecture in six stations — <b>Big Picture → Theory → Implications → Why for Psychology → Intuition → Learning Check</b> — earning XP, unlocking the next theme, and collecting every badge.</p>
+    <div class="badges" id="badges"></div>
+  </div>
+  <div class="path" id="path"></div>
+</div></section>
+
+<section class="view" id="themeView"><div class="wrap">
+  <div class="theme-head">
+    <div class="eyebrow" id="thEye">Theme</div>
+    <h2 id="thTitle"></h2>
+    <div class="src" id="thSrc"></div>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="panel" id="panel"></div>
+  <div class="navbtns">
+    <button class="btn btn-ghost" id="backBtn">← Journey map</button>
+    <button class="btn btn-gold" id="nextBtn">Next →</button>
+  </div>
+</div></section>
+
+<div class="modal" id="modal"><div class="box">
+  <div class="trophy">🏆</div>
+  <h3 id="mTitle">Theme complete!</h3>
+  <div class="bdg" id="mBadge"></div>
+  <p id="mText"></p>
+  <button class="btn btn-gold" id="mBtn">Continue the journey →</button>
+</div></div>
+
+<footer class="foot wrap">Dark-academic learning journey · taught station by station · your progress is saved on this device.</footer>
+
+<script>
+const STEPS=["Big Picture","Theory","Implications","Why for Psychology","Intuition","Learning Check"];
+const DATA=[];
+DATA.push({
+ n:1,title:"How Psychology Joined the Science Club",sub:"Hyland Ch.2 + Lecture 1",badge:"Initiate of the Lab",
+ big:"Psychology became a science not by proving it already was one, but by <b>strategically shrinking itself</b> to fit the 19th-century’s narrow, measurement-loving idea of science — then growing back outward once safely inside.",
+ arc:[{label:"① Locked out",text:"Dualism + spiritualism put the mind outside science"},{label:"② Three strands",text:"Measurement, philosophy & medicine make it possible"},{label:"③ Wundt fuses",text:"Leipzig 1879: a strategic compromise"},{label:"④ Grows back",text:"Inside the club, it reclaims lost ground"}],
+ theory:[
+  {t:"This is a story about identity, not a list of dates",d:"<p>Let me set the frame before any names. This chapter <i>looks</i> like a parade of nineteenth-century men with beards and laboratories, but it is really an argument about identity: <b>what are you willing to give up in order to belong?</b> Psychology wanted to be taken seriously as a science, and to earn that seat it had to shed parts of itself — the soul, the paranormal, the higher reaches of the mind — and accept a narrower definition of what it was allowed to study.</p><p>Hold this structure in your head and the detail will stick: psychology was <b>not</b> a science → three strands of work made a scientific psychology possible → Wundt fused them and struck a strategic compromise → that compromise let the discipline grow back. Every figure is a brick in that one wall.</p>"},
+  {t:"The criterion of science: falsifiability",d:"<p>Today we define science as a body of hypotheses that can be <b>falsified</b> by evidence. Modern psychology meets that test. But two hundred years ago it was not regarded as a science at all — and crucially, the science it eventually joined was the <b>nineteenth-century</b> club, which prized fact-gathering and <b>inductivism</b> (building knowledge upward from accumulated observation) far more than theory-testing.</p><div class='key'>‘Falsifiable’ means some possible observation could prove the claim wrong. A claim nothing could ever disprove — a soul, a ghost, God — sits outside science by definition. This is the heart of why the soul was a problem.</div>"},
+  {t:"Why psychology was locked out — three obstacles",d:"<p><b>1. Cartesian dualism.</b> In seventeenth-century France the Church claimed authority over all knowledge. Descartes wanted to free science from religious control without provoking the authorities, so he divided reality into a <b>mind substance</b> (handed to the Church) and a <b>body substance</b> (left to scientists). Brilliant diplomacy — but the side effect was fateful: by giving the mind to the Church it placed the study of the mind, and therefore psychology, <b>outside science</b>.</p><p><b>2. Spiritualism.</b> Psychology means ‘study of the soul.’ As faith waned, spiritualism rose, with its belief in a universal soul reachable through mediums and the ouija board. Like God, the universal soul is unfalsifiable — so psychology became publicly tangled up with the paranormal. (The ouija board, by the way, is the <b>ideomotor effect</b>: sitters move the glass with tiny unconscious movements — a paranormal claim dissolved by a psychological one.)</p><p><b>3. A definitional asymmetry.</b> Look up ‘physics’ and you read ‘a branch of science.’ Look up ‘psychology’ and you read ‘the scientific study of mind and behaviour’ — phrasing that quietly implies a <i>non-scientific</i> study also exists. Psychology had to prove which side of that line it was on.</p>"},
+  {t:"Strand 1 — Psychophysics (the one that mattered most)",d:"<p>This strand brought the one thing the nineteenth century worshipped: <b>measurement</b>. <b>Ernst Weber</b> studied the sensory nerves and, being a man of his century, measured sensation. His <b>two-point threshold</b> (using an aesthesiometer) is the smallest distance at which two skin contacts feel like two rather than one. Studying weight, he found the <b>just-noticeable difference (JND)</b> is not fixed — what stays constant is the <b>ratio</b> of JND to stimulus. That is <b>Weber’s Law: JND ÷ intensity = constant.</b></p><p><b>Gustav Fechner</b> renamed the field <b>psychophysics</b> and tightened it: his <b>forced-choice</b> method removed the participant’s private criterion for ‘different’ (a seed of signal-detection theory), and his <b>method of adjustment</b> turned unavoidable error into the measurement itself. He then showed Weber’s pattern follows a logarithm — <b>Fechner’s Law: S = k · log R</b> — so sensation grows far more slowly than the stimulus. Why such precision, with no statistics yet? Because they were deliberately <b>copying physics</b>, and precision was the badge of a respectable science.</p>"},
+  {t:"Strand 2 — Associationism (how ideas combine)",d:"<p>Psychophysics measured sensation; but where do thoughts come from? <b>Locke’s</b> tabula rasa says the mind begins as a blank slate — all ideas come from experience (the seed of the nature–nurture debate). <b>Hartley</b> proposed vibrating particles in the nerves and argued ideas <b>fuse</b> into genuinely new ones — the <b>coalescence hypothesis</b>. (His specific theory was wrong, but his <i>metatheory</i> — mental events are caused by physical ones — was right.) <b>James Mill</b> disagreed: ideas stay fixed and separate, the <b>brick-wall hypothesis</b>; his son <b>J. S. Mill</b>, persuaded by chemistry, swung back to coalescence.</p><div class='key'>Remember the legacies: coalescence (fusion) → <b>Gestalt</b> psychology; brick wall (atomism) → <b>behaviourism</b>. Test it with lemonade: is it still ‘sweet + sour,’ or a brand-new taste?</div>"},
+  {t:"Strand 3 — Neuroscience (the mind lives in the brain)",d:"<p>The final building block was medical evidence that the brain houses not just sensation but higher mental life. <b>Broca’s</b> patient understood everything but could only say ‘tan’ — a frontal-lobe lesion tied to <b>speech production</b>. <b>Wernicke’s</b> patient spoke fluently but meaninglessly — a temporal-lobe lesion tied to <b>meaning</b>. Together they proved <b>localisation of function</b>. And <b>Phineas Gage</b>, the iron rod through his prefrontal cortex, became the classic illustration of the frontal lobes shaping personality (though the story has been exaggerated over time).</p><p>The bridge argument is a quiet syllogism: if mental life is caused by the brain, and the brain can be studied by natural science, then <b>mental life can be studied scientifically too.</b></p>"},
+  {t:"Wundt fuses the strands — and strikes the compromise",d:"<p>Now the three strands converge in one man. <b>Wilhelm Wundt</b>, trained in medicine and working beside Helmholtz, founded the <b>first psychology laboratory at Leipzig in 1879.</b> His method was a disciplined, rule-bound introspection he called <b>inner perception</b> (innere Wahrnehmung) — five rules (trained observer, forewarned, in ‘strained attention,’ repeated, systematically varied) that made looking inward <i>look</i> scientific, which in psychology’s infancy was an asset.</p><p>He studied only <b>immediate experience</b> (raw sensation — ‘coloured patches on three cylinders’) rather than <b>mediate experience</b> (the interpreted ‘a stool’). His elements were sensations and feelings; their connection by <b>apperception</b> (active, effortful attention) led him to call his whole system <b>voluntarism</b>. Note carefully: Wundt was a <b>monist</b> holding <b>psychophysical parallelism</b> — NOT a Cartesian dualist. He split psychology into <b>experimental psychology</b> (scientific) and <b>Völkerpsychologie</b> (culture, myth, language — non-experimental), and framed it as a <b>pure</b> (not applied) science to win a place in the high-status university.</p><div class='key'>The thesis in one line: psychology became a science by <b>restriction</b> — shrinking until it fit the era’s measurement-driven idea of science, then growing back outward once inside.</div>"}
+ ],
+ impl:["Measurement, imported from physics through psychophysics, gave psychology its single strongest claim to scientific respectability.","Cartesian dualism doesn’t disappear — it becomes the entire mind–body problem in Theme 3, and Wundt’s monism is a direct reply to it.","Falsifiability, the criterion that excluded the soul, becomes Popper’s whole demarcation criterion in Theme 5.","Reaction-time logic and the drive to measure the invisible return in Theme 6 (operationalisation, chronometry)."],
+ relLead:"Why should a psychology student in 2025 care about bearded Victorians? Because the bargains they struck still shape what you are allowed to study and how.",
+ rel:["<b>Operationalisation begins here.</b> Every time a modern study turns ‘anxiety’ or ‘intelligence’ into a number, it is using Weber and Fechner’s move — putting subjective experience on a measurement scale.","<b>The nature–nurture debate is Locke’s.</b> It still frames developmental, personality, and intelligence research you’ll meet across your degree.","<b>Wundt’s split prefigures a live divide.</b> Experimental vs Völkerpsychologie is the ancestor of today’s quantitative vs qualitative methods — and the same question (can higher, meaning-laden processes be studied scientifically?) is still open.","<b>It trains a methodological reflex.</b> Seeing how a discipline decides what to include or exclude (and why) makes you a sharper critic of any claim that something is — or isn’t — ‘scientific.’"],
+ intu:[{h:"Belonging has a price",d:"Psychology paid it by getting smaller — dropping the soul and the séances to fit through the door, then expanding once safely inside."},{h:"The lemonade test",d:"Is lemonade still ‘sweet + sour’ (brick wall → behaviourism) or a brand-new taste (coalescence → Gestalt)?"},{h:"Proportion, not amount",d:"+0.5 kg is obvious on a 1 kg bag but invisible on a 50 kg sack — that’s Weber’s Law in your hand."}],
+ quiz:[
+  {q:"Why was psychology historically excluded from science?",o:["It had no subject matter","Its content (soul, paranormal) was unfalsifiable and tied to religion","It rejected measurement","It was invented after physics"],a:1,r:"It had plenty of content — the problem was that the soul/paranormal were unfalsifiable."},
+  {q:"Weber’s Law states that:",o:["S = k·log R","The JND is a fixed amount","The JND/intensity ratio is constant","Sensation doubles when the stimulus doubles"],a:2,r:"Weber: JND ÷ stimulus intensity = a constant. (S = k log R is Fechner’s Law.)"},
+  {q:"Wundt’s position on the mind–body relationship is:",o:["Cartesian dualism","Eliminative materialism","Monism with psychophysical parallelism","Idealism"],a:2,r:"A classic trap: Wundt was a monist, not a dualist."},
+  {q:"The coalescence hypothesis is the ancestor of:",o:["Behaviourism","Gestalt psychology","Psychophysics","Spiritualism"],a:1,r:"Coalescence (‘the whole exceeds the parts’) → Gestalt; brick wall → behaviourism."},
+  {q:"‘Immediate experience’ for Wundt means:",o:["A fast reaction time","Raw sensation before interpretation","An interpreted perception (‘a stool’)","A folk-psychological belief"],a:1,r:"Immediate = the unfiltered sensation; ‘a stool’ is mediate."}
+ ]
+});
+DATA.push({
+ n:2,title:"The Rise of Scientific Psychology & Its Schools",sub:"Hyland Ch.3–4 + Lecture 1",badge:"Master of Schools",
+ big:"After Wundt, psychology split into rival <b>schools</b>, each defining what psychology should study and how. The story is a pendulum: from the <b>inner</b> mind (introspection) → to pure <b>outer</b> behaviour (behaviourism) → and back to the mind as an <b>information processor</b> (cognition).",
+ arc:[{label:"Predecessors",text:"Brain science, psychometrics, reaction time"},{label:"Two schools",text:"Structuralism (EU) vs Functionalism (US)"},{label:"Behaviourism",text:"Introspection fails → study only behaviour"},{label:"Cognitive",text:"Mind returns as information processing"}],
+ theory:[
+  {t:"The pendulum, and why society shaped the science",d:"<p>Keep one image for the whole theme: a <b>pendulum</b>. Psychology swings from studying the inner mind (introspection) to studying only outer behaviour (behaviourism) and back to the mind as an information processor (cognition). And notice the professor’s deeper thesis throughout: <b>science is not neutral.</b> Social attitudes — class snobbery and prejudice against women — shaped what got studied, who counted as a scientist, and which methods were honoured.</p>"},
+  {t:"America vs Europe — structure of society, structure of the discipline",d:"<p>Same goal (make psychology a science), opposite routes. Pre-industrial <b>Europe</b> had a hereditary class system in which non-applied, ‘pure’ intellectual work was prestigious — so Wundt framed psychology as a <b>pure</b> science to win university status (<i>structuralism</i>). <b>America’s</b> status came from earned, practical success, so ‘applied’ carried no stigma, and psychology grew up <b>applied</b> (<i>functionalism</i>). The very vocabulary — ‘pure / basic / fundamental’ versus a single word ‘applied’ — already encodes the snobbery (<b>intellectual snobbery</b> is the chapter’s central concept).</p>"},
+  {t:"Structuralism vs functionalism",d:"<p><b>Structuralism</b> (Wundt, Titchener) asks: <i>what is the mind made of?</i> — analyse consciousness into elements by introspection. <b>Functionalism</b> (William James) flips the question to <i>what is the mind FOR?</i> Behind James stand <b>Darwin</b> (structures evolve because useful) and <b>Peirce’s pragmatism</b> (beliefs must serve survival): if physical structures have a function, so might mental ones. James saw consciousness as a continuous <b>stream</b>, not building blocks, and his approach made applied questions a natural extension rather than a corruption. Both schools, note, used introspection — they differ in the <b>question</b>, not the method.</p>"},
+  {t:"The founders of applied psychology",d:"<p>Four figures crossed into application deliberately. <b>Münsterberg</b> defined applied psychology by the researcher’s <b>intention</b> (research designed from the start to solve a practical problem) and demonstrated it in <b>forensic psychology</b> (eyewitnesses are unreliable and suggestible). <b>Witmer</b> founded the world’s first <b>psychological clinic</b> (1896) and coined ‘clinical psychology.’ <b>Scott</b> built <b>industrial</b> psychology (advertising, personnel testing). <b>Binet</b> produced the first practical <b>intelligence test</b> — viewing intelligence as many faculties, not Spearman’s later single ‘g.’ And remember <b>Mary Whiton Calkins</b>, who built a lab yet was denied her Harvard PhD: the exclusion of women is the social-attitudes thesis in action.</p>"},
+  {t:"Why introspection failed — from the inside",d:"<p>Here is the twist students get wrong: introspection was destroyed not by behaviourists but by <b>introspectionists themselves</b>, at Würzburg. <b>Marbe</b> found the act of judging a weight has no introspectable content; <b>Ach’s</b> ‘determining tendency’ showed goal-directed behaviour without prior conscious content; and the <b>imageless thought</b> controversy showed the same method giving opposite results in different labs. So introspection suffered <b>two failures</b>: an <i>explanatory</i> one (it misses the events that cause behaviour) and a <i>replicative</i> one (it can’t be reproduced).</p>"},
+  {t:"Thorndike & Watson — behaviour becomes the object",d:"<p><b>Thorndike’s</b> puzzle box showed learning is gradual and lawful, and his <b>law of effect</b> (satisfying consequences make a response recur) made behaviour itself studiable — though ‘satisfaction’ is circular, a weakness Skinner later exploited. <b>Watson’s methodological behaviourism</b> then rejected introspection as data: study only the observable <b>S–R bond</b>, built from Thorndike plus <b>Pavlov’s</b> classical conditioning. ‘Little Albert’ tried to show emotions are learned, and his ‘twelve healthy infants’ boast expresses extreme <b>environmentalism</b>. The shared assumption of all behaviourisms: <b>no dividing line between animals and humans.</b></p>"},
+  {t:"Skinner (radical) and the neobehaviourists",d:"<p><b>Skinner</b> went further than Watson: he rejected <b>all</b> theoretical terms. His <b>paradox of theorising</b> says that if S and R are both observable, an inner term is redundant; and many such terms are <b>explanatory fictions</b> (‘he ran because he was afraid’ just relabels the running). His <b>operant conditioning</b> shapes behaviour by its consequences, with reinforcement defined operationally to dodge Thorndike’s circularity. The <b>neobehaviourists</b> readmitted theory but only if <b>operationally defined</b>: <b>Hull’s</b> atomistic, mathematical sE&#7523; = D × H versus <b>Tolman’s</b> molar, purposive behaviourism with its <b>cognitive map</b> (S–S bonds) — a genuinely cognitive idea smuggled inside behaviourism.</p><div class='key'>Know the bonus distinction: an <b>intervening variable</b> is nothing beyond its measurement; a <b>hypothetical construct</b> is presumed to exist, with surplus meaning. Neobehaviourism allows only the former; cognition allows the latter.</div>"},
+  {t:"The cognitive revolution",d:"<p>Behaviourism declined for three reasons: <b>Chomsky’s</b> 1959 critique (language needs an innate, species-specific capacity — breaking animal–human continuity); the rat-and-maze programme <b>running out of steam</b>; and a cultural shift from the <b>production line</b> to the <b>computer</b>, which suggested cognition = <b>information processing</b>. The <b>computer metaphor</b> and <b>control systems</b> (feedback loops) gave the new paradigm its backbone, and the behaviourist S→O→R was reformulated as <b>Situation → Person → Behaviour</b>, where the ‘person’ is a hypothetical construct (beliefs, expectancies). It’s called a ‘revolution’ in Kuhn’s sense (Theme 5): not just new findings, but a wholesale change in what questions and explanations count.</p>"}
+ ],
+ impl:["The rival schools are Kuhn’s ‘paradigms’ (Theme 5) — partly incommensurable, which is why behaviourism and cognitivism struggle to talk to each other.","Behaviourism has a philosophical twin in Theme 3 (philosophical behaviorism) and an empiricist-positivist root in Mach (Theme 5).","Donders’ reaction-time method (a predecessor here) matures into Theme 6’s chronometry; operational definitions point straight to Theme 6’s operationalisation.","The cognitive ‘person variable’ is the live opposite of eliminativism’s ‘folk psychology’ in Theme 3."],
+ relLead:"This theme is the backbone of everything you’ll do in modern psychology — because the cognitive paradigm you were taught from day one is the winner of this story.",
+ rel:["<b>It is the origin of cognitive psychology and CBT.</b> The move from behaviour to internal representations underwrites cognitive-behavioural therapy, memory research, and the whole information-processing tradition.","<b>It hands you core methodological tools.</b> Operational definitions, and the intervening-variable vs hypothetical-construct distinction, are exactly how you’ll define and defend variables in your own studies.","<b>It frames the ethics and logic of animal models.</b> The animal–human continuity assumption (and Chomsky’s challenge to it) is why we debate whether rat or pigeon findings generalise to people.","<b>It teaches you to spot a ‘school.’</b> Recognising paradigms helps you understand why CBT and psychodynamic clinicians, or behaviourists and cognitivists, often seem to talk past one another."],
+ intu:[{h:"The pendulum",d:"Inner (introspection) → outer (behaviourism) → inner-as-information (cognition)."},{h:"Watch · Forbid · Operationalise",d:"Watson sidelines theory, Skinner forbids it, Hull/Tolman operationalise it — the three behaviourisms in three words."},{h:"After vs Before",d:"Operant conditioning = consequences (after the behaviour); classical = antecedents (before it)."}],
+ quiz:[
+  {q:"Structuralism and functionalism differ chiefly in that:",o:["Only functionalism used introspection","Structuralism asks what the mind is made of; functionalism what it is for","Functionalism rejected Darwin","Structuralism was American"],a:1,r:"Both used introspection; the QUESTION differs."},
+  {q:"Introspection was fatally undermined mainly by:",o:["Watson’s behaviourism","Pavlov’s dogs","The Würzburg introspectionists’ own findings","Freud"],a:2,r:"It collapsed from within — explanatory + replicative failures."},
+  {q:"Radical (Skinner) differs from methodological (Watson) behaviourism in that radical:",o:["Accepts introspection","Rejects ALL theoretical terms, not just introspection","Studies only humans","Uses cognitive maps"],a:1,r:"Watson rejects introspection; Skinner rejects all theory on principle."},
+  {q:"Negative reinforcement:",o:["Decreases behaviour","Is the same as punishment","Increases behaviour by removing something aversive","Is used only by Tolman"],a:2,r:"It INCREASES behaviour; punishment decreases it."},
+  {q:"Chomsky’s 1959 critique argued that language:",o:["Is learned purely by reinforcement","Depends on an innate, species-specific capacity","Is an explanatory fiction","Cannot be studied"],a:1,r:"Its species-specificity breaks behaviourism’s animal–human continuity assumption."}
+ ]
+});
+DATA.push({
+ n:3,title:"The Mind–Body Problem",sub:"Westphal (2016), Ch.1–4 & 6",badge:"Mind–Body Philosopher",
+ big:"Westphal reduces the whole field to an <b>inconsistent tetrad</b>: four sentences, each almost impossible to deny, that cannot all be true together. <b>Every theory is a choice about which one to sacrifice</b> — and almost all are haunted by qualia.",
+ arc:[{label:"Dualism",text:"Keep 1 & 2; argue over 3 & 4"},{label:"Physicalism",text:"Deny 1: all is physical"},{label:"Idealism",text:"Deny 2: all is mental"},{label:"Neutral",text:"One stuff, two aspects"}],
+ theory:[
+  {t:"Why a psychology student should care",d:"<p>This looks like a quaint puzzle for philosophers in armchairs. It is not. It sits underneath almost everything you care about. When you say a client’s <i>inner state</i> changed their behaviour, you assume the mental can move the physical. When a neuroscientist scans a brain and claims to have ‘found’ a feeling, they assume the mental just <i>is</i> the physical. Each everyday assumption secretly takes a side in a 400-year debate. <b>Learning to see the assumption is the whole skill.</b></p>"},
+  {t:"The master key: the inconsistent tetrad",d:"<p>Westphal’s opening move is the most useful thing in the book. The mind–body problem can be stated in four propositions: <b>(1)</b> the mind is a nonphysical thing; <b>(2)</b> the body is a physical thing; <b>(3)</b> the mind and body interact; <b>(4)</b> physical and nonphysical things cannot interact. Each, alone, is extremely hard to deny — yet they cannot all be true. Any three imply the fourth is false. So every theory is simply a <b>decision about which sentence to throw overboard, and what that sacrifice costs.</b></p><div class='key'>Feel it with the cup of coffee: light hits your retina, neurons fire — and then ‘a sort of miracle,’ you <i>see</i> the coffee. How did firing become an experience? Run it backwards (a desire moves your arm) and it looks like telekinesis.</div>"},
+  {t:"Foundations and the test of ‘physical’",d:"<p>Some vocabulary first, because it’s half the difficulty. <b>Ontology</b> asks what exists; <b>epistemology</b> asks how we know. <b>Rationalism</b> (Descartes, Leibniz) trusts reason; <b>empiricism</b> (Locke, Hume) trusts the senses. <b>Reductionism</b> is ‘nothing but’ thinking. And the whole problem leans on a test of physicality: following Descartes, <b>to be physical is to have a position in space.</b> The mind fails this completely — it has no shape, size, or location.</p>"},
+  {t:"Descartes had a solution; his critics found the problem",d:"<p>The historical twist students most often get wrong: <b>Descartes was not stumped.</b> He drew the ‘real distinction’ (mind = thought, body = extension) and cheerfully located their meeting at the <b>pineal gland</b> — a pudding can give you a stomachache, so why can’t mind and body touch? It was his <b>critics</b> — Princess Elisabeth of Bohemia and Gassendi — who pressed the killer point: to move the body, the soul must make <b>contact</b>, and contact requires extension and spatial position, the very things the soul lacks. The pineal-gland fix fails because that gland is as physical as anything else.</p>"},
+  {t:"Dualism — substance and property",d:"<p><b>Substance dualism</b> says mind and body are two independent things, and the interactionist version (denying proposition 4) adds that they causally interact. Its fatal difficulty is exactly Elisabeth’s: how can the nonspatial touch the spatial? Plus the charming <b>pairing problem</b> — why does <i>my</i> mind move <i>my</i> body and not yours? <b>Property dualism</b> retreats to one substance (the brain) with two kinds of property, like a painting that is just paint yet can be ‘witty.’ That solves pairing — but founders on the fact that mental properties clearly <b>do</b> cause things (<b>mens rea</b>, the guilty mind, causes real crimes).</p>"},
+  {t:"Denying interaction — parallelism & epiphenomenalism",d:"<p>If interaction is the trouble, deny it. <b>Parallelism</b> (denying 3) says mind and body merely run in synchrony — two clocks keeping perfect time, neither striking the other (to think otherwise is <i>post hoc ergo propter hoc</i>). Leibniz explains the sync by God’s <b>pre-established harmony</b>; the occasionalists by God acting on each occasion. A modern push in the same direction is the <b>conservation-law argument</b>: the physical is causally closed, so a nonphysical mind can’t inject energy. <b>Epiphenomenalism</b> allows one-way traffic only — physical causes mental, but the mind causes nothing (Huxley’s steam-whistle that rides the train but doesn’t drive it).</p>"},
+  {t:"Physicalism — the staircase that keeps meeting qualia",d:"<p>Physicalism denies proposition 1: everything is physical, so the mind can interact without mystery. But <i>how</i> is it physical? Climb the staircase: <b>behaviorism</b> (mind = behaviour; sunk by ‘absent qualia’ and the inverted spectrum) → <b>identity theory</b> (mind <i>is</i> the brain; Place; threatened by Kripke) → <b>token identity</b> (same pain, different brains) → <b>functionalism</b> (mind = a functional <b>role</b>, <b>multiply realizable</b>, software not hardware — Putnam; but qualia return) → <b>anomalous monism</b> (Davidson) → <b>eliminativism</b> (the Churchlands: there is <b>no</b> mind; ‘folk psychology’ is a false theory like witchcraft). Every rung dodges one problem and meets <b>qualia</b> again.</p>"},
+  {t:"Idealism, neutral theories, and the category mistake",d:"<p><b>Idealism</b> dissolves the tetrad by denying proposition 2 — the <b>body</b> isn’t physical; everything is mental (phenomenalism turns a sandwich into a bundle of experiences, but can’t explain why experiences come in orderly sequences). The <b>neutral</b> theories — <b>double aspect</b> (Spinoza: one stuff, two aspects, like one book classed as ‘a $25 item’ and ‘a work on astronomy’) and <b>panpsychism</b> — refuse both sides but never explain why one stuff wears two faces. Westphal’s own diagnosis is a <b>category mistake</b> (Ryle): we force nonspatial <b>qualia</b> into a spatial causal story and then puzzle over a ‘gap’ we created ourselves.</p>"}
+ ],
+ impl:["File every theory by which tetrad proposition it denies: 4 = dualist · 3 = parallel · 1 = physical · 2 = ideal. That single rule answers almost any Theme 3 question.","Psychophysical parallelism is Wundt’s position (Theme 1); behaviorism & functionalism are the philosophical cousins of Theme 2’s schools.","Eliminativism’s ‘folk psychology’ is the live opposite of Theme 2’s cognitive ‘person variable.’","Qualia and the ‘hard problem’ set the limits of what measurement (Theme 6) can ever capture."],
+ relLead:"Cognitive neuroscience — the dominant framework you’ll work in — quietly assumes an answer to this problem. Knowing the menu lets you critique the assumption instead of swallowing it.",
+ rel:["<b>It lets you challenge reductionist headlines.</b> ‘The brain scan shows depression’ assumes identity theory; knowing the alternatives (functionalism, property dualism, eliminativism) makes you a careful reader of neuro-claims.","<b>Functionalism underpins computational psychology and AI comparisons.</b> ‘Multiple realizability’ is the principle behind treating the mind as software and asking whether a machine could think.","<b>Qualia mark the edge of measurement.</b> The felt quality of experience is exactly what self-report and brain imaging struggle to capture — central to consciousness research.","<b>It decides whether ‘beliefs’ and ‘desires’ are legitimate.</b> The eliminativism-vs-folk-psychology debate bears directly on whether the mental constructs you use in theories are scientifically respectable."],
+ intu:[{h:"A four-legged stool",d:"It can’t stand on all four legs — saw off the one your theory rejects (4 → dualist, 3 → parallel, 1 → physical, 2 → ideal)."},{h:"One book, two descriptions",d:"A book is both ‘a $25 item’ and ‘a work on astronomy’ — that’s the double aspect theory."},{h:"Mary’s Room",d:"A colour scientist raised in black-and-white learns something NEW on first seeing red — so qualia aren’t captured by the physical facts."}],
+ quiz:[
+  {q:"The inconsistent tetrad shows that:",o:["All four propositions are false","Any three can be true, but then the fourth must be false","Only dualists accept it","The mind is physical"],a:1,r:"That is what ‘inconsistent tetrad’ means."},
+  {q:"According to Westphal, the mind–body PROBLEM was first identified by:",o:["Descartes himself","Princess Elisabeth and Gassendi, criticising Descartes","Leibniz","The Churchlands"],a:1,r:"Descartes had a solution (pineal gland); his critics found the problem."},
+  {q:"Multiple realizability is the central idea of:",o:["Behaviorism","Identity theory","Functionalism","Eliminativism"],a:2,r:"The same mental state can be realised in many physical systems — mind as software."},
+  {q:"Idealism dissolves the tetrad by denying:",o:["Proposition 1","Proposition 2 (the body is physical)","Proposition 3","Proposition 4"],a:1,r:"It says the body is really nonphysical — everything is mental."},
+  {q:"The decisive recurring objection to physicalist theories is:",o:["The pairing problem","Qualia","Conservation of energy","The category mistake"],a:1,r:"Qualia — the felt quality of experience — keep resisting reduction."}
+ ]
+});
+DATA.push({
+ n:4,title:"Philosophy of Science I: What Science Is",sub:"Bem & Looren de Jong Ch.1 + Merton",badge:"Apprentice of Science",
+ big:"Science is a <b>toolkit for trust</b>: neither a passive mirror of reality (realism) nor an arbitrary construction (idealism), but a disciplined, fallible, revisable practice — <b>organised common sense</b> that earns authority through success, not certainty.",
+ arc:[{label:"Realism",text:"Knowledge mirrors the world (‘no view from nowhere’)"},{label:"Pragmatism",text:"Knowledge = coping that works (authors’ view)"},{label:"Idealism",text:"Knowledge is constructed (‘anything goes’)"}],
+ theory:[
+  {t:"A toolkit for trust (and a hidden agenda)",d:"<p>Read this chapter as a toolkit for trust. Every empirical study, every claim a clinician makes, every personality test, every neuroscience headline rests on the philosophical scaffolding here. Two things to hold lightly: first, the authors are <b>not neutral narrators</b> — they are quietly <b>pragmatists</b>, and they set up realism and idealism as two unattractive extremes before walking you to their preferred middle. Spotting that rhetorical move is half the chapter.</p>"},
+  {t:"What science does well",d:"<p>Two strengths. <b>Unification through underlying causes</b>: science explains a bewildering variety of phenomena as effects of a few hidden structures (atomic theory organises the periodic table). The most distinctive form of this is <b>reduction</b> — looking past surface appearances to hidden mechanisms — though it carries an uneasy ‘nothing but’ side-effect. The second strength is a <b>critical attitude</b>: open-mindedness and the rejection of dogma (though critics note science can also serve ideology).</p>"},
+  {t:"Three theories of knowledge",d:"<p>Knowledge is standardly <b>justified true belief</b>. Where does it live? <b>Realism</b> says theories mirror the world (truth = <b>correspondence</b>) — intuitive, but impossible in the strict sense, because there is <b>no ‘view from nowhere’</b>: you can only check a theory against another theory. <b>Idealism/relativism</b> locates knowledge in the knower (truth = <b>coherence</b>) — but collapses into ‘anything goes.’ The authors’ <b>pragmatism</b> refuses the dichotomy: knowledge is interactive and <b>functional</b>; truth = <b>success</b> (Rorty: knowing is coping, not mirroring).</p>"},
+  {t:"Science vs common sense — the six characteristics",d:"<p>Sellars contrasts the <b>manifest image</b> (the everyday world of persons and tables) with the <b>scientific image</b> (particles and forces), reconciled in ‘stereoscopic vision.’ Nagel calls science <b>organised common sense</b> — the difference is one of <i>degree</i>, captured by six characteristics: <b>systematicity, well-defined methods, reduction, objectivity, clarity, revisability.</b> (Reduction is the most distinctive.)</p>"},
+  {t:"Three kinds of reasoning",d:"<p><b>Deduction</b>: if the premises are true, the conclusion must be — certainty, but no new content. <b>Induction</b>: generalise from cases — new knowledge, but only probable. <b>Abduction</b> (Peirce): inference to the <b>best explanation</b> — the logic of hypothesis-formation. Sherlock Holmes’s famous ‘deductions’ are really abductions; a meta-analysis is induction; deriving a prediction from a theory is deduction.</p>"},
+  {t:"The problem of induction & theory-ladenness",d:"<p><b>Hume’s problem of induction:</b> why believe the future will resemble the past? Appealing to the ‘uniformity of nature’ is circular — we know it only by induction. So inductive inference is <b>habit, not logic.</b> (The pragmatist reply, Quine: drop the demand for certainty and induction is fine.) And there is <b>no neutral, theory-free observation</b> — Bacon’s fact-gathering ‘bee’ is a myth. Observation is <b>theory-laden</b>: what you see depends on the theory you already hold.</p>"},
+  {t:"Laws, theories, models — and causation",d:"<p>A <b>theory</b> (De Groot) is a system of interrelated statements yielding testable hypotheses. A <b>law</b> is a generalisation that supports <b>counterfactuals</b> — ‘copper expands when heated’ holds even in untested cases, whereas ‘all my coins are silver’ does not. A <b>model</b> is a visualisable mini-theory that mediates between abstract theory and data. On <b>causation</b>: Hume reduces it to constant conjunction; the <b>INUS</b> condition refines it; Nagel gives four conditions; Woodward’s <b>interventionism</b> ties cause to ‘what a manipulation would change’ — and warns you to separate causes from <b>correlations</b> (lampposts and cancer share a common cause).</p>"},
+  {t:"The empirical cycle and the norms of science",d:"<p>It all runs as a loop — De Groot’s <b>empirical cycle</b>: observation → induction/abduction → deduction → testing → evaluation → back again, never finished. Finally, where individual claims are justified by logic, the <b>community</b> is held together by Merton’s norms, <b>CUDOS</b>: <b>C</b>ommunalism, <b>U</b>niversalism, <b>D</b>isinterestedness, <b>O</b>riginality (Ziman), organised <b>S</b>kepticism. These are idealised — critics note <b>counter-norms</b> (secrecy, self-interest) operate too.</p>"}
+ ],
+ impl:["This is the philosophical scaffolding under Themes 1–3 (what counts as ‘scientific’ in the first place).","The problem of induction and theory-ladenness are the charges that bring down positivism in Theme 5.","Causation, operationalisation, and the empirical cycle become the practical machinery of Theme 6 (research design).","Realism vs pragmatism reframes Theme 3’s debate about whether unobservable mental constructs are ‘really real.’"],
+ relLead:"This is, quite literally, the logic of every methods course and every paper you will ever critique. It is the operating system beneath empirical psychology.",
+ rel:["<b>It is how you reason from data to theory.</b> Deduction, induction and abduction are the moves you make whenever you design a study or interpret a result.","<b>It warns you that your measures carry assumptions.</b> Theory-ladenness and operationalisation mean every indicator you choose already encodes a theory of the construct.","<b>It frames research integrity and open science.</b> The CUDOS norms (and their breaches) underlie today’s debates about replication, data-sharing, p-hacking and conflicts of interest.","<b>It immunises you against false certainty.</b> Knowing that science offers success, not proof, lets you report findings with appropriate, defensible confidence."],
+ intu:[{h:"Holmes abducts",d:"His famous ‘deductions’ are really inferences to the best explanation."},{h:"No innocent eye",d:"What you see depends on the theory you already hold — pure observation is a myth."},{h:"Mirror · Build · Cope",d:"Realism, idealism, pragmatism — knowledge as a photograph, a painting, or a tool."}],
+ quiz:[
+  {q:"Bem & Looren de Jong’s own position is:",o:["Strict realism","Radical relativism","Pragmatism — a middle path","Logical positivism"],a:2,r:"They reject realism and idealism as extremes."},
+  {q:"Sherlock Holmes’s famous ‘deductions’ are, strictly:",o:["Deduction","Induction","Abduction","The raven paradox"],a:2,r:"He infers the best explanation for the clues."},
+  {q:"The problem of induction (Hume) is that:",o:["Deduction is circular","There is no logical guarantee the future will resemble the past","Observation is impossible","Laws cannot be falsified"],a:1,r:"Justifying induction by the ‘uniformity of nature’ is itself inductive — circular."},
+  {q:"The MOST distinctive of the six characteristics is:",o:["Clarity","Revisability","Reduction","Systematicity"],a:2,r:"Reduction — looking past surface phenomena to mechanisms — is the central move."},
+  {q:"Hoarding data to beat a rival lab breaches which CUDOS norm?",o:["Universalism","Communalism","Disinterestedness","Skepticism"],a:1,r:"Communalism requires findings to be shared as common property."}
+ ]
+});
+DATA.push({
+ n:5,title:"Philosophy of Science II: Positivism & Its Failure",sub:"Bem & Looren de Jong Ch.3 + Piekkola",badge:"Paradigm Breaker",
+ big:"20th-century philosophy of science chased one prize: a <b>demarcation criterion</b> to tell science from pseudo-science. Positivism bet everything on <b>pure, theory-free observation</b>; thinker by thinker that bet failed. The lesson isn’t ‘anything goes’ — it’s that science is judged by what it predicts and solves.",
+ arc:[{label:"Verification",text:"Vienna Circle: meaning = verifiable"},{label:"Falsification",text:"Popper: science = refutable conjectures"},{label:"Paradigms",text:"Kuhn: science is historical & social"},{label:"Programmes",text:"Lakatos: progressive vs degenerating"}],
+ theory:[
+  {t:"The one big question — demarcation",d:"<p>This whole chapter is the story of chasing one rule: a <b>demarcation criterion</b> so clean that anyone, anywhere, in any century, could use it to tell real science from nonsense — astrology, snake oil, ideology. At every step, keep asking: <b>‘what just broke, and who broke it?’</b> The arc runs verification → falsification → paradigms → research programmes.</p>"},
+  {t:"From empiricism to positivism",d:"<p>The roots are empiricist: if all knowledge comes from the senses (Locke, Hume), science should restrict itself to the observable. <b>Comte</b> named the programme (his ‘law of three stages’: theological → metaphysical → positive) and <b>Mach</b> gave it <b>phenomenalism</b> (describe functional relations between observable sensations, no hidden ‘things’ — a direct ancestor of Skinner). Their heirs, the <b>Vienna Circle</b>, worked amid rising Nazism and saw demarcation as a weapon against ideological pseudo-science.</p>"},
+  {t:"Logical positivism — the ‘received view’",d:"<p>Their machine rests on the <b>verifiability principle</b>: the <b>meaning of a statement is its method of verification</b>. ‘The liquid turned red’ is meaningful; ‘God is love’ is not even false, just noise. To ‘prove’ a claim, you <b>verify</b> it against observation. The standard view’s five tenets all rest on one <b>load-bearing assumption</b>: that <b>neutral, theory-free observation is possible</b>. Pull that pillar and the whole edifice falls — which is exactly what the rest of the chapter does.</p>"},
+  {t:"Verifiable vs falsifiable — the asymmetry",d:"<p>Two tests, and they are <b>not</b> symmetric. A claim is <b>verifiable</b> if observation could show it <b>true</b>; <b>falsifiable</b> if observation could show it <b>false</b>. <b>Universal</b> laws (‘all swans are white’) are falsifiable but not verifiable — no number of white swans proves it, but one black swan refutes it. <b>Existence</b> claims (‘ghosts exist’) are the reverse. Vague or unobservable claims (astrology, Freud’s id) are neither — the mark of pseudo-science.</p><div class='key'>This single asymmetry is the engine of the whole theme: verifying universals is impossible; falsifying them is easy.</div>"},
+  {t:"The collapse — there is no neutral observation",d:"<p>Four thinkers pull the pillar down. <b>Wittgenstein</b> (late): meaning is <b>use</b>, not a fixed word–fact link. <b>Sellars</b>: the ‘<b>myth of the given</b>’ — even inner reports are theory-laden. <b>Quine & Duhem</b>: <b>holism</b> and <b>underdetermination</b> — beliefs face evidence only as a whole web, and any belief can be saved by adjusting others, so verification is mocked. <b>Hanson</b>: observation itself is <b>theory-laden</b> — Kepler and Tycho watch the same dawn and literally see different things. Shared verdict: observation cannot be the neutral umpire positivism needs.</p>"},
+  {t:"Popper — falsification",d:"<p>Popper accepts the damage but saves demarcation. His key point: <b>verification of a universal law is logically impossible</b> (Hume again), but by <b>modus tollens</b> a single failed prediction <b>refutes</b> it. So stop confirming; try to <b>refute</b>. Science = <b>bold, refutable conjectures</b> ruthlessly tested; survivors are only ‘corroborated,’ never proven. ‘<b>A theory that explains everything explains nothing</b>’ = unfalsifiable pseudo-science (Freud, Marx); ‘<b>the more a theory forbids, the more it says</b>’ = high <b>empirical content</b>. The mark of science is a <b>critical, anti-dogmatic</b> attitude. (Where it breaks: real scientists use <b>ad hoc</b> rescues, and theory-ladenness removes the neutral umpire.)</p>"},
+  {t:"Kuhn — paradigms and revolutions",d:"<p>Kuhn shifts the centre of gravity from the observed object to the knowing <b>community</b>. A <b>paradigm</b> is a whole framework (methods, exemplars, values, training). Science cycles: <b>pre-paradigm → normal science</b> (puzzle-solving inside the paradigm) <b>→ anomaly → crisis → revolution</b>, where a new paradigm replaces the old by <b>conversion</b>, not neutral proof (a ‘Gestalt switch,’ like the duck–rabbit). Worse, rival paradigms are <b>incommensurable</b> — no common measure of progress (Galileo’s critics refused to look through his telescope). If facts are paradigm-made, relativism knocks at the door.</p>"},
+  {t:"Lakatos — rescuing rationality",d:"<p>Kuhn left rationality looking like mob psychology. <b>Lakatos</b> answers: judge not a single theory but a <b>research programme</b> — a <b>hard core</b> (protected) wrapped in a <b>protective belt</b> of adjustable auxiliaries. A programme is <b>progressive</b> if its adjustments predict <b>novel facts</b> (Kepler predicting Uranus), <b>degenerating</b> if it only invents ad hoc excuses. So rationality returns — but only <b>a posteriori</b>, by which programme proved more fertile. (Feyerabend takes the opposite exit: ‘anything goes.’)</p>"}
+ ],
+ impl:["This directly continues Theme 4 (the problem of induction, theory-ladenness, the empirical cycle).","Kuhn’s incommensurable paradigms reframe Theme 2’s school rivalries (behaviourism vs cognitivism).","Falsifiability is the same criterion that excluded the soul in Theme 1 — and underlies testable hypotheses in Theme 6.","The death of a universal rule (without ‘anything goes’) is the mature stance behind all modern methods training."],
+ relLead:"The replication crisis, ‘is psychology a science?’, and the gulf between schools all live in this chapter. It gives you the vocabulary to think clearly about your own field’s status.",
+ rel:["<b>Falsifiability is your everyday test.</b> ‘Is this hypothesis actually testable — could any result prove it wrong?’ is the first question to ask of any claim, including your own.","<b>Kuhn explains psychology’s disagreements.</b> Paradigms and incommensurability illuminate why sub-fields (and rival therapies) clash, and why the field has a replication crisis.","<b>It sharpens pseudo-science detection.</b> Distinguishing science from astrology, pop-psych and ‘explains-everything’ theories is a core professional skill.","<b>It guides how you interpret data.</b> Theory-ladenness reminds you that your results are read through a framework — so rival interpretations must be taken seriously."],
+ intu:[{h:"One black swan",d:"No number of white swans proves ‘all swans are white,’ but a single black one refutes it — the verify/falsify asymmetry."},{h:"Explains all = says nothing",d:"A theory compatible with every possible outcome forbids nothing — so it’s unfalsifiable."},{h:"Popper SHOULD · Kuhn DOES",d:"Popper prescribes how science ought to work; Kuhn describes how it actually does."}],
+ quiz:[
+  {q:"‘All swans are white’ is:",o:["Verifiable but not falsifiable","Falsifiable but not verifiable","Both","Neither"],a:1,r:"A universal law can’t be conclusively verified but one black swan falsifies it."},
+  {q:"Popper’s principal critique of positivism was that:",o:["Theories are social constructions","Verification of a universal law is logically impossible","Paradigms are incommensurable","Observation is neutral"],a:1,r:"No number of confirmations proves a universal law (the induction problem)."},
+  {q:"‘A theory that explains everything explains nothing’ points to:",o:["Empirical content","Corroboration","Unfalsifiability (pseudo-science)","Incommensurability"],a:2,r:"A theory compatible with every outcome forbids nothing, so it is unfalsifiable."},
+  {q:"In Kuhn’s model, ‘normal science’ is:",o:["The overthrow of a paradigm","Puzzle-solving within an unquestioned paradigm","A pre-paradigm quarrel","Falsifying bold conjectures"],a:1,r:"Normal science refines and extends the reigning paradigm."},
+  {q:"Incommensurability means rival paradigms:",o:["Always agree on the facts","Can be ranked by neutral evidence","Share no common measure to compare them","Are equally falsifiable"],a:2,r:"Each paradigm makes its own facts, so there is no neutral standard."}
+ ]
+});
+DATA.push({
+ n:6,title:"Research Methods: Measurement & Design",sub:"Barker, Pistrang & Elliott Ch.4 & 8",badge:"Method Architect",
+ big:"Psychology studies what it cannot see directly. <b>Measurement</b> asks ‘can we validly CAPTURE the construct?’ and <b>Design</b> asks ‘can we validly INFER the cause?’ Only randomised manipulation, judged by four validities, earns a strong causal claim.",
+ arc:[{label:"Construct",text:"the latent idea (empathy)"},{label:"Operationalise",text:"turn it into a measure"},{label:"Design",text:"structure to infer cause"},{label:"Causal claim",text:"judged by 4 validities"}],
+ theory:[
+  {t:"From construct to causal claim",d:"<p>Here the philosophy of Themes 4–5 is put to work. The whole theme runs along one pipeline: <b>construct → operationalise → design → causal claim</b>. Two questions govern it — <b>measurement</b> (can we validly capture the construct?) and <b>design</b> (can we validly infer the cause?) — and they are stitched together by one idea, <b>construct validity</b>, which is born in measurement and reappears as one of the four design validities.</p>"},
+  {t:"Operationalisation — and its problems",d:"<p>A <b>construct</b> is the latent, unobservable concept of interest (empathy, anxiety); a <b>measure</b> is its observable indicator; <b>operationalisation</b> is the move between them. But it is never a clean one-to-one map. The problems: each measure captures the construct only <b>partially</b>; measurement is <b>theory-dependent</b> (your indicator encodes a theory); it can cause <b>reactivity</b> and <b>demand characteristics</b>. Equating a construct with one measure is <b>operationism</b> — rejected; the modern fix is <b>converging operations</b> (use several). The pay-off of going quantitative: precision, an error theory (reliability & validity), statistics, comparison, hypothesis-testing, and generalisation via sampling.</p>"},
+  {t:"The golden rule: correlation ≠ causation",d:"<p>Covariation is <b>necessary but not sufficient</b> for cause (though its <i>absence</i> generally rules cause out). The same A–B correlation fits <b>six stories</b>: direct (A→B), reverse (B→A), <b>spurious</b> common cause (C→A, C→B), <b>mediation</b> (A→D→B), <b>moderation</b> (A→B varies by E), and conceptual confound. Watch the two classic traps: a <b>mediator</b> is the mechanism <i>on</i> the path (how/why); a <b>moderator</b> changes the strength/direction (for whom/when).</p>"},
+  {t:"The four conditions for causality",d:"<p>To move from correlation to cause you need: <b>covariation</b>; <b>temporal precedence</b> (cause before effect); <b>exclusion of alternatives</b>; and a <b>plausible mechanism</b>. Correlational designs give you the first (and sometimes the second); only <b>experiments</b> reliably buy the third; the fourth comes from theory and is often neglected (‘causally empty’ designs). And remember: in psychology causes are <b>probabilistic</b> — smoking raises cancer risk, it doesn’t guarantee it.</p>"},
+  {t:"The designs",d:"<p><b>Experimental</b> designs actively <b>manipulate</b> an independent variable; <b>non-experimental</b> designs only observe. The latter split by aim into <b>descriptive</b> (characterise a phenomenon) and <b>correlational</b> (test associations). The weakness of correlational designs is precisely that they can’t exclude alternatives — third variables lurk. Choose by your question: describing → descriptive; associations you can’t manipulate → correlational; a causal claim where you <i>can</i> manipulate → experiment.</p>"},
+  {t:"The validity framework (Cook & Campbell)",d:"<p>The quality of a study is judged by four validities, asked as four sequential questions: <b>Statistical conclusion</b> (is there an effect?) → <b>Internal</b> (is it causal?) → <b>Construct</b> (what does it mean?) → <b>External</b> (does it generalise?). Internal and external <b>trade off</b> — tight lab control buys internal validity at the cost of real-world relevance. Know the <b>threats</b>, especially the perennial favourite: <b>regression to the mean</b> (extreme scores drift toward average and mimic improvement), plus maturation, history, selection and attrition.</p>"},
+  {t:"Designs in practice & why we randomise",d:"<p>Climb the ladder, each design fighting the threat the last left open: one-group pre–post (O X O) → nonequivalent groups / natural experiment → interrupted time-series → the <b>randomised controlled trial</b>. <b>Randomisation</b> (random <b>assignment</b>) makes groups probabilistically equivalent, controlling <b>known and unknown</b> confounds at once — which is what licenses ‘exclusion of alternatives’ and strong <b>internal</b> validity. Do not confuse it with random <b>sampling</b> (which buys <b>external</b> validity). Control groups (no-treatment, wait-list, placebo, treatment-as-usual, dismantling) each answer a different question.</p><div class='key'>The trap to automate: <b>Assign → cause</b> (internal validity); <b>Sample → generalise</b> (external validity).</div>"},
+  {t:"Mental chronometry — measuring the invisible",d:"<p>Reaction time (RT) operationalises unobservable mental processes. The <b>Hick–Hyman law</b>: choice RT rises with information, <b>RT = a + b·log₂(N)</b>. <b>Donders’ subtraction</b> times a stage by subtracting tasks that differ by one stage (a-, c-, b-reactions) — assuming ‘<b>pure insertion</b>.’ <b>Sternberg’s additive factors logic</b> avoids that assumption: if two factors’ effects on RT are <b>additive</b> they act on <b>separate</b> stages; if they <b>interact</b>, on the <b>same</b> stage. And to test serial vs parallel processing, read the RT slope: <b>climbing → serial</b> (times add up), <b>flat → parallel</b> (processes overlap).</p>"}
+ ],
+ impl:["This is Themes 4–5’s philosophy made practical — operationalisation, causation and validity in real studies.","Construct validity is the through-line: it is born in measurement (Theme 6) and is also one of the four design validities.","Donders’ subtraction, first met among Theme 2’s predecessors, matures here into full mental chronometry.","The realism question of Theme 4 returns: a measure is a window onto a construct, never the construct itself."],
+ relLead:"This is the hands-on toolkit for your thesis and for reading any empirical paper — and the most common source of marks (and of valid critiques) in methods exams.",
+ rel:["<b>It is your research design manual.</b> Operationalisation, design choice, randomisation and validity are exactly what you’ll plan when you run your own study.","<b>It gives you the standard critique.</b> ‘Correlation ≠ causation’ and the four validity types are the most common, most powerful ways to evaluate any published finding.","<b>It bridges theory and data daily.</b> Operationalisation is the move you make every time you turn a construct into a measurable variable — and the place studies most often go wrong.","<b>It shows how to measure the invisible.</b> Chronometry is a model for operationalising unobservable cognition with a quantitative, theory-driven method — the essence of experimental psychology."],
+ intu:[{h:"Window, not the room",d:"A measure only partly captures its construct — so use several (converging operations); mistaking the window for the room is operationism."},{h:"Assign = cause · Sample = generalise",d:"Random assignment buys internal validity; random sampling buys external validity."},{h:"Flat = parallel · Climb = serial",d:"Read the reaction-time slope as you add items to tell parallel from serial processing."}],
+ quiz:[
+  {q:"‘Correlation does not equal causation’ means covariation is:",o:["Sufficient but not necessary","Necessary but not sufficient","Neither","Proof of cause"],a:1,r:"Required for cause but compatible with several non-causal stories; its absence rules cause out."},
+  {q:"Which is NOT one of the four conditions for causality?",o:["Covariation","Temporal precedence","A large sample","Exclusion of alternatives"],a:2,r:"The four are covariation, precedence, exclusion of alternatives, and a plausible mechanism."},
+  {q:"Random ASSIGNMENT to conditions primarily protects:",o:["External validity","Internal validity","Construct validity","Ecological validity"],a:1,r:"It equates groups on confounds → causal inference. Random SAMPLING protects external validity."},
+  {q:"A mediator differs from a moderator in that a mediator:",o:["Changes the strength of A→B","Lies on the causal path and explains the mechanism","Specifies for whom the effect holds","Is a third common cause"],a:1,r:"Mediator = how/why (on the path); moderator = for whom/when."},
+  {q:"A flat RT slope as the number of items increases suggests processing is:",o:["Serial","Parallel","Additive","Impossible"],a:1,r:"Parallel processes overlap, so adding items adds little RT; a climbing slope = serial."}
+ ]
+});
+
+/* ===== STATE ===== */
+const KEY="hmp_journey_v2";
+let S={done:[],xp:0,best:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const unlocked=i=> i===0 || S.done.includes(i-1);
+const isDone=i=> S.done.includes(i);
+const stripTags=s=>s.replace(/<[^>]+>/g,"");
+
+/* ===== MAP ===== */
+function renderMap(){
+  const tot=DATA.length, dn=S.done.length;
+  document.getElementById("xp").textContent=S.xp;
+  document.getElementById("pbar").style.width=Math.round(dn/tot*100)+"%";
+  const bWrap=document.getElementById("badges");bWrap.innerHTML="";
+  DATA.forEach((t,i)=>{const b=document.createElement("span");b.className="badge"+(isDone(i)?" on":"");b.textContent=(isDone(i)?"★ ":"")+t.badge;bWrap.appendChild(b);});
+  const all=dn===tot;const fin=document.createElement("span");fin.className="badge"+(all?" on":"");fin.textContent=(all?"🏆 ":"")+"H&M Laureate";bWrap.appendChild(fin);
+  const path=document.getElementById("path");path.innerHTML="";
+  DATA.forEach((t,i)=>{
+    const open=unlocked(i),done=isDone(i);
+    const node=document.createElement("div");
+    node.className="node "+(done?"done":open?"avail":"locked");
+    const tag = done?`<span class="tag ok">✓ Completed${S.best[i]!=null?" · "+S.best[i]+"/"+t.quiz.length:""}</span>`
+               : open?`<span class="tag start">Start →</span>`
+               : `<span class="tag lock">🔒 Locked</span>`;
+    node.innerHTML=`<div class="dot">${done?"✓":t.n}</div>
+      <div class="card" data-i="${i}">
+        <span class="sub">Theme ${t.n} · ${t.sub}</span>
+        <span class="ttl">${t.title}</span>
+        <div class="meta">${tag}<span class="tag todo">★ ${t.quiz.length*10+30} XP</span></div>
+        <span class="blurb">${stripTags(t.big).slice(0,130)}…</span>
+      </div>`;
+    path.appendChild(node);
+    if(open)node.querySelector(".card").addEventListener("click",()=>openTheme(i));
+  });
+}
+
+/* ===== THEME ===== */
+let cur=0, step=0, quizAnswered=[], quizScore=0;
+function openTheme(i){
+  cur=i;step=0;quizAnswered=[];quizScore=0;show("themeView");
+  const t=DATA[i];
+  document.getElementById("thEye").textContent="Theme "+t.n;
+  document.getElementById("thTitle").textContent=t.title;
+  document.getElementById("thSrc").textContent=t.sub+" · earn "+(t.quiz.length*10+30)+" XP";
+  renderSteps();renderStep();window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderSteps(){
+  const w=document.getElementById("steps");w.innerHTML="";
+  STEPS.forEach((s,si)=>{const e=document.createElement("div");
+    e.className="step"+(si===step?" active":si<step?" cleared":"");
+    e.textContent=(si+1)+". "+s;
+    e.addEventListener("click",()=>{step=si;renderSteps();renderStep();});
+    w.appendChild(e);});
+}
+function renderStep(){
+  const t=DATA[cur],p=document.getElementById("panel"),nb=document.getElementById("nextBtn");
+  nb.style.display="";
+  if(step===0){
+    p.innerHTML=`<h3>Big Picture</h3><div class="lead">The one idea that organises the whole theme.</div>
+      <div class="thesis">${t.big}</div>
+      <div class="flow">${t.arc.map(a=>`<div class="f"><b>${a.label}</b><span>${a.text}</span></div>`).join("")}</div>`;
+    nb.textContent="Next → Theory";
+  }else if(step===1){
+    p.innerHTML=`<h3>Theory</h3><div class="lead">Read this like a short lecture — every key concept, figure and term.</div>
+      ${t.theory.map(c=>`<div class="lesson"><h4>${c.t}</h4>${c.d}</div>`).join("")}`;
+    nb.textContent="Next → Implications";
+  }else if(step===2){
+    p.innerHTML=`<h3>Implications</h3><div class="lead">Why it matters, and how it links to the other themes.</div>
+      <ul class="clean">${t.impl.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+    nb.textContent="Next → Why for Psychology";
+  }else if(step===3){
+    p.innerHTML=`<h3>Why It Matters for Psychology</h3><div class="lead">${t.relLead}</div>
+      <ul class="clean rel">${t.rel.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+    nb.textContent="Next → Intuition";
+  }else if(step===4){
+    p.innerHTML=`<h3>Intuitive Explanation</h3><div class="lead">Analogies & hooks that make it stick.</div>
+      <ul class="clean intu">${t.intu.map(x=>`<li><b>${x.h}</b> — ${x.d}</li>`).join("")}</ul>`;
+    nb.textContent="Next → Learning Check";
+  }else{renderQuiz();return;}
+  nb.onclick=()=>{step=Math.min(step+1,STEPS.length-1);renderSteps();renderStep();window.scrollTo({top:0,behavior:"smooth"});};
+}
+function renderQuiz(){
+  const t=DATA[cur],p=document.getElementById("panel"),LET=["A","B","C","D"];
+  if(quizAnswered.length!==t.quiz.length)quizAnswered=Array(t.quiz.length).fill(null);
+  p.innerHTML=`<h3>Learning Check</h3><div class="lead">Answer all ${t.quiz.length} to complete the theme and earn your badge.</div>
+    ${t.quiz.map((q,qi)=>`<div class="q"><div class="qn">${qi+1}. ${q.q}</div>
+      ${q.o.map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}"><span class="let">${LET[oi]})</span>${o}</button>`).join("")}
+      <div class="rat" id="rat-${qi}"></div></div>`).join("")}
+    <div class="quiz-foot"><div class="score" id="scoreTxt">Score: 0 / ${t.quiz.length}</div>
+      <button class="btn btn-gold" id="finishBtn" disabled>Complete theme</button></div>`;
+  document.getElementById("nextBtn").style.display="none";
+  p.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",onAnswer));
+  document.getElementById("finishBtn").addEventListener("click",finishTheme);
+  refreshQuizState();
+}
+function onAnswer(e){
+  const qi=+e.currentTarget.dataset.q, oi=+e.currentTarget.dataset.o;
+  if(quizAnswered[qi]!==null)return;
+  const q=DATA[cur].quiz[qi];quizAnswered[qi]=oi;
+  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(o=>{o.disabled=true;const k=+o.dataset.o;
+    if(k===q.a)o.classList.add("correct");if(k===oi&&oi!==q.a)o.classList.add("wrong");});
+  const rat=document.getElementById("rat-"+qi);
+  rat.innerHTML=(oi===q.a?"<b>✓ Correct. </b>":"<b>✗ Not quite. </b>")+q.r;rat.classList.add("show");
+  refreshQuizState();
+}
+function refreshQuizState(){
+  const t=DATA[cur];
+  quizScore=quizAnswered.reduce((a,v,i)=>a+(v===t.quiz[i].a?1:0),0);
+  const answered=quizAnswered.filter(v=>v!==null).length;
+  const st=document.getElementById("scoreTxt");if(st)st.textContent=`Score: ${quizScore} / ${t.quiz.length}`;
+  const fb=document.getElementById("finishBtn");
+  if(fb){fb.disabled=answered!==t.quiz.length;
+    fb.textContent=answered!==t.quiz.length?`Answer all (${answered}/${t.quiz.length})`:"Complete theme ✓";}
+}
+function finishTheme(){
+  const t=DATA[cur],firstTime=!isDone(cur),prevBest=S.best[cur]??-1;
+  if(quizScore>prevBest){if(firstTime)S.xp+=30+quizScore*10;else S.xp+=(quizScore-Math.max(prevBest,0))*10;S.best[cur]=quizScore;}
+  if(firstTime)S.done.push(cur);
+  save();celebrate(t);
+}
+
+/* ===== CELEBRATION ===== */
+function celebrate(t){
+  const all=S.done.length===DATA.length;
+  document.getElementById("mTitle").textContent=all?"Journey complete!":"Theme "+t.n+" complete!";
+  document.getElementById("mBadge").textContent=(all?"🏆 H&M Laureate":"★ "+t.badge)+" unlocked";
+  document.getElementById("mText").innerHTML=all
+    ?`You scored ${quizScore}/${t.quiz.length} and finished all six themes. Every badge is yours — you’re exam-ready.`
+    :`You scored <b>${quizScore}/${t.quiz.length}</b> and earned the <b>${t.badge}</b> badge. The next theme is unlocked.`;
+  const btn=document.getElementById("mBtn");
+  btn.textContent=all?"Back to the map →":(cur+1<DATA.length?"Start Theme "+(cur+2)+" →":"Back to the map →");
+  btn.onclick=()=>{document.getElementById("modal").classList.remove("show");stopConfetti();
+    if(!all&&cur+1<DATA.length)openTheme(cur+1);else{show("mapView");renderMap();}};
+  document.getElementById("modal").classList.add("show");runConfetti();
+}
+
+/* ===== CONFETTI ===== */
+let confCtx,confAnim,confParts=[];
+function runConfetti(){
+  const c=document.getElementById("confetti");c.style.display="block";
+  c.width=innerWidth;c.height=innerHeight;confCtx=c.getContext("2d");
+  const cols=["#C9A227","#e7cf86","#2E6B45","#fff","#9C7B1A"];
+  confParts=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,r:4+Math.random()*5,c:cols[(Math.random()*cols.length)|0],vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,rot:Math.random()*6,vr:-.2+Math.random()*.4}));
+  let frames=0;
+  (function loop(){confCtx.clearRect(0,0,c.width,c.height);
+    confParts.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.rot+=p.vr;confCtx.save();confCtx.translate(p.x,p.y);confCtx.rotate(p.rot);confCtx.fillStyle=p.c;confCtx.fillRect(-p.r,-p.r,p.r*2,p.r*1.3);confCtx.restore();});
+    frames++;if(frames<260)confAnim=requestAnimationFrame(loop);else stopConfetti();})();
+}
+function stopConfetti(){cancelAnimationFrame(confAnim);const c=document.getElementById("confetti");if(confCtx)confCtx.clearRect(0,0,c.width,c.height);c.style.display="none";}
+
+/* ===== NAV ===== */
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");}
+document.getElementById("backBtn").addEventListener("click",()=>{show("mapView");renderMap();window.scrollTo({top:0});});
+document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Reset all progress, XP and badges?")){S={done:[],xp:0,best:{}};save();renderMap();show("mapView");}});
+renderMap();
+</script>
+</body>
+</html>
